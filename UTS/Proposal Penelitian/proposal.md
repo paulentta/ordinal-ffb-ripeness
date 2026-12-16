@@ -127,24 +127,12 @@ Setiap blok MBConv terdiri atas lima bagian:
 
 ### 2.2.6 Klasifikasi Ordinal dan CORN
 
-Klasifikasi ordinal menangani kelas yang memiliki urutan. Softmax memperlakukan kelas sebagai nominal, sehingga semua kesalahan dianggap sama berat. CORAL dan CORN memecah K kelas menjadi K − 1 tugas biner. CORAL menggunakan satu vektor bobot bersama untuk semua tugas, sedangkan CORN melatih tugas ke-k hanya pada sampel yang peringkatnya lebih tinggi dari k − 1. Peluang kumulatif CORN kemudian dihitung dengan aturan rantai [9]:
-
-```
-f_k = σ(z_k) = 1 / (1 + e^(−z_k))
-P(y > r_k) = f_1 × f_2 × … × f_k
-ŷ = 1 + Σ_{k=1}^{K−1} 1[ P(y > r_k) > 0,5 ]
-```
-
+Klasifikasi ordinal menangani kelas yang memiliki urutan. Softmax memperlakukan kelas sebagai nominal, sehingga semua kesalahan dianggap sama berat. CORAL dan CORN memecah K kelas menjadi K − 1 tugas biner. CORAL menggunakan satu vektor bobot bersama untuk semua tugas, sedangkan CORN melatih tugas ke-k hanya pada sampel yang peringkatnya lebih tinggi dari k − 1. Peluang kumulatif CORN kemudian dihitung dengan aturan rantai [9].
 Karena setiap f_k bernilai 0–1, peluang kumulatif selalu menurun, sehingga urutan prediksi konsisten. Fungsi kerugian CORN adalah *binary cross-entropy* pada subset bersyarat setiap tugas, dirata-ratakan terhadap total ukuran subset.
 
 ### 2.2.7 Penanganan Ketidakseimbangan Kelas
 
-Ketidakseimbangan kelas membuat model cenderung bias ke kelas mayoritas [12]. *Oversampling* merupakan metode yang paling unggul pada CNN dan tidak menyebabkan *overfitting* [13]. *Weighted random sampler* memberi setiap sampel bobot yang berbanding terbalik dengan jumlah sampel di kelasnya [14], lalu mengambil sampel dengan pengembalian, sehingga setiap kelas berpeluang sama untuk terambil [15]:
-
-```
-w_i = 1 / N_{y_i}
-P(kelas k) = (N_k × 1/N_k) / Σ_j (N_j × 1/N_j) = 1/K
-```
+Ketidakseimbangan kelas membuat model cenderung bias ke kelas mayoritas [12]. *Oversampling* merupakan metode yang paling unggul pada CNN dan tidak menyebabkan *overfitting* [13]. *Weighted random sampler* memberi setiap sampel bobot yang berbanding terbalik dengan jumlah sampel di kelasnya [14], lalu mengambil sampel dengan pengembalian, sehingga setiap kelas berpeluang sama untuk terambil [15].
 
 ### 2.2.8 Augmentasi Data
 
