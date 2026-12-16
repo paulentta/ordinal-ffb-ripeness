@@ -62,40 +62,16 @@ Split bawaan **stratified per kelas** (proporsi kelas hampir identik di ketiga s
 
 ## 5. Ringkasan temuan analisis data
 
-| Langkah | Aspek | Temuan | Tindakan |
-| --- | --- | --- | --- |
-| 3–4 | Duplikat persis | 12 file "(1)", MD5 identik | Dikeluarkan |
-| 5 | Properti teknis | Seragam, tidak ada file rusak | Resize ke 224 × 224 |
-| 5 | Ketidakseimbangan | Rasio 3,6 | Metrik utama macro-F1 |
-| 7, 13.4 | Shortcut latar | Warna latar saja → macro-F1 0,374 (acak 0,20); Immature berlatar hijau, OverRipe berlatar terang | Augmentasi brightness/contrast + random crop; Grad-CAM saat evaluasi |
-| 11 | Kualitas gambar | Motion blur nyata pada ±1% citra; gelap/terang ekstrem umumnya karena isi gambar | Tidak dibuang; augmentasi blur acak |
-| 8–12 | Near-duplicate & kebocoran | 3.010 citra (64%) punya kembaran; 479 kelompok bocor di split bawaan (2.230 citra, 47%) | Split utama diganti split berbasis kelompok |
-| 12.4 | Duplikat rotasi/flip | 29 pasangan baru, 13 lintas split; terbanyak rotasi 90° | Ikut dikelompokkan |
-| 13 | Warna per kelas | Warna saja → macro-F1 0,489; PartiallyRipe vs FullyRipe hampir tak terpisahkan (AUC terbaik 0,585) | Pakai CNN (tekstur + struktur); hue tidak diaugmentasi |
-| 15 | Label meragukan | 740 kandidat (15,7%), terbanyak di pasangan PartiallyRipe ↔ FullyRipe | Label tidak dikoreksi; dicatat sebagai keterbatasan |
+|Aspek | Temuan | Tindakan |
+| --- | --- | --- |
+|Duplikat persis | 12 file "(1)", MD5 identik | Dikeluarkan |
+|Properti teknis | Seragam, tidak ada file rusak | Resize ke 224 × 224 |
+|Ketidakseimbangan | Rasio 3,6 | Metrik utama macro-F1 |
+
 
 Rincian metrik dan hasil acuan ada di [`metrik evaluasi/metrik.md`](../metrik%20evaluasi/metrik.md).
 
-## 6. Split berbasis kelompok (split utama)
 
-Citra dikelompokkan per **tandan/sesi pemotretan**, lalu **satu kelompok utuh masuk ke satu split**. Dua citra **sekelas** digabung ke satu kelompok bila memenuhi salah satu aturan:
-
-1. Jarak pHash ≤ 8 pada salah satu dari 8 orientasi (asli, flip, rotasi 90/180/270° dengan dan tanpa flip).
-2. Termasuk kelompok duplikat langkah 10 (pHash orientasi asli).
-3. Kemiripan kosinus fitur EfficientNet-B0 pretrained ≥ 0,87.
-4. Kemiripan kosinus ≥ 0,80 **dan** selisih nomor file ≤ 3.
-
-Ambang 0,87 dikalibrasi dari pola nomor file: pada kosinus ≥ 0,87, 60–93% pasangan bernomor berdekatan (selisih ≤ 5), sedangkan pada pasangan acak hanya ±1,3%.
-
-**Hasil pengelompokan**
-
-| Ukuran | Nilai |
-| --- | ---: |
-| Kelompok berisi > 1 citra | 794 |
-| Citra yang punya kembaran | 3.010 |
-| Kelompok terbesar | 92 citra |
-| Kelompok bocor pada split bawaan | 479 |
-| Kelompok bocor pada split baru | **0** |
 
 ## 8. Keterbatasan dataset
 
