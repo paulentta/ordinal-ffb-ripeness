@@ -73,7 +73,7 @@ Rincian metrik dan hasil acuan ada di [`metrik evaluasi/metrik.md`](../metrik%20
 
 
 
-## 8. Keterbatasan dataset
+## 6. Keterbatasan dataset
 
 - **Tidak ada ID tandan.** Pengelompokan memakai heuristik kemiripan visual dan nomor file, sehingga kebocoran terukur adalah batas bawah.
 - **Label tidak diverifikasi ahli.** Beberapa label tampak jelas keliru (mis. `PartiallyRipe921/928/704`, `Immature520–522`).
